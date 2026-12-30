@@ -402,7 +402,7 @@
           <div class="sec-head">
             <div>
               <h2 class="sec-title">Originais</h2>
-              <p>As paisagens que eu mais gosto de pintar: campos, água e céu. Os quatro primeiros quadros abaixo já estão prontos e disponíveis — mostro cada um ambientado numa parede clara, pra você imaginar como ele fica na sua casa. Cada um vai no kit completo por R$ 139,90, e você compra direto aqui pelo site, com Pix ou cartão na página segura do Mercado Pago.</p>
+              <p>As paisagens que eu mais gosto de pintar: campos, água e céu. Os quatro primeiros quadros abaixo já estão prontos e disponíveis — mostro cada um ambientado numa parede clara, pra você imaginar como ele fica na sua casa. O kit completo sai por R$ 119,90 no tamanho 16 × 22 cm e por R$ 139,90 no 20 × 30 cm, e você compra direto aqui pelo site, com Pix ou cartão na página segura do Mercado Pago.</p>
             </div>
           </div>
 
@@ -434,7 +434,7 @@
                   </ul>
                 </div>
                 <p class="spec">Pintura sobre tela · 16 × 22 cm</p>
-                <p class="price">Kit completo: <strong>R$ 139,90</strong></p>
+                <p class="price">Kit completo: <strong>R$ 119,90</strong></p>
                 <div class="kit">
                   <p class="kit-title">O kit inclui:</p>
                   <ul>
@@ -447,7 +447,7 @@
                   </ul>
                 </div>
                 <div class="buy-actions">
-                  <a class="btn btn-small" href="https://mpago.la/1XKa2eb" target="_blank" rel="noopener">Comprar agora</a>
+                  <a class="btn btn-small" href="https://mpago.la/24rdTUQ" target="_blank" rel="noopener">Comprar agora</a>
                   <a class="btn btn-small btn-ghost" href="https://ig.me/m/isaavarella_" target="_blank" rel="noopener">Instagram</a>
                 </div>
                 <p class="buy-note">Pagamento por Pix ou cartão na página segura do Mercado Pago. Envio para todo o Brasil. Para encomendas e dúvidas, me chama no Instagram.</p>
@@ -920,7 +920,7 @@
             </article>
           </div>
 
-          <p class="aviso-exemplos"><strong>Como funciona por aqui:</strong> quatro quadros desta página são meus de verdade e já estão disponíveis: o <strong>Rio entre Montanhas</strong>, a <strong>Casinha na Neve</strong>, a <strong>Cerejeira no Lago</strong> e a <strong>Galáxia sobre o Lago</strong> (são os que têm o selo "Disponível"). Eles aparecem ambientados numa parede clara, pra você imaginar como ficam na sua casa. Os outros cartões, marcados como "Exemplo", mostram o meu estilo. Cada kit dos disponíveis custa R$ 139,90, com tudo o que está listado no cartão de cada quadro, e a compra é feita direto aqui pelo site, com Pix ou cartão pelo Mercado Pago.</p>
+          <p class="aviso-exemplos"><strong>Como funciona por aqui:</strong> quatro quadros desta página são meus de verdade e já estão disponíveis: o <strong>Rio entre Montanhas</strong>, a <strong>Casinha na Neve</strong>, a <strong>Cerejeira no Lago</strong> e a <strong>Galáxia sobre o Lago</strong> (são os que têm o selo "Disponível"). Eles aparecem ambientados numa parede clara, pra você imaginar como ficam na sua casa. Os outros cartões, marcados como "Exemplo", mostram o meu estilo. Os kits dos disponíveis custam R$ 119,90 (o de 16 × 22 cm) e R$ 139,90 (os de 20 × 30 cm), com tudo o que está listado no cartão de cada quadro, e a compra é feita direto aqui pelo site, com Pix ou cartão pelo Mercado Pago.</p>
         </div>
       </section>
 
@@ -1132,7 +1132,7 @@
         ];
         var PRODUTOS = {
           'Rio entre Montanhas': {
-            disp: true, preco: 'Kit completo: R$ 139,90',
+            disp: true, preco: 'Kit completo: R$ 119,90', link: 'https://mpago.la/24rdTUQ',
             historia: 'Pintei esse vale pensando num lugar onde o tempo anda devagar: o rio desce azul pelo meio do campo, as florzinhas amarelas tomam conta da grama e a montanha com neve no topo vigia tudo de longe. A estrela brilhante no céu é o toque de sonho da cena — um quadro para quem quer um cantinho de calma na parede.',
             detalhes: ['Tamanho: 16 × 22 cm', 'Técnica: guache e tinta acrílica sobre tela', 'Peça única: original pintado e assinado à mão — não é impressão', 'Acompanha: mini cavalete 3D, marcador pintado à mão (brinde), certificado assinado, cartão da obra e embalagem de presente', 'Para expor: no cavalete do kit ou pendurado na parede', 'Cuidados: longe de sol direto e umidade; limpar só com pano seco e macio', 'Envio: para todo o Brasil, bem embalado e protegido']
           },
@@ -1199,7 +1199,7 @@
             detailsEl.appendChild(li);
           });
           buyBtn.textContent = disponivel ? 'Comprar agora pelo Mercado Pago' : 'Tenho interesse';
-          buyBtn.href = disponivel ? 'https://mpago.la/1XKa2eb' : 'https://ig.me/m/isaavarella_';
+          buyBtn.href = disponivel ? (p.link || 'https://mpago.la/1XKa2eb') : 'https://ig.me/m/isaavarella_';
           instaBtn.style.display = disponivel ? '' : 'none';
           noteEl.textContent = disponivel
             ? 'Pagamento por Pix ou cartão na página segura do Mercado Pago. Envio para todo o Brasil, com código de rastreio quando eu postar.'
