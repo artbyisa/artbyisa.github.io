@@ -1,0 +1,1121 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>Art by Isa</title>
+    <meta name="description" content="Quadros originais pintados à mão pela Isabelle, de Itapoá/SC. Coleção, encomendas e contato pelo Instagram @isaavarella_." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+    </style>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #ffffff;
+        --surface: #ffffff;
+        --panel: #f7f3ed;          /* bege quente dos blocos da referência */
+        --panel-sage: #edf1e6;     /* verde-sálvia suave */
+        --lilac-bar: #ede4f4;      /* faixa superior lilás */
+        --lilac: #a78bbd;          /* botão lilás acinzentado */
+        --lilac-hover: #997cb1;
+        --lilac-ink: #ffffff;
+        --ink: #37323d;
+        --ink-soft: #7b7484;
+        --line: #ece6ef;
+        --chip-bg: #f1eaf6;
+        --chip-ink: #7d639b;
+        --chip-disp-bg: #e6eedd;
+        --chip-disp-ink: #5f7a56;
+        --header-bg: #ffffff;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Jost", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 1.05rem;
+        font-weight: 400;
+        line-height: 1.6;
+        letter-spacing: 0.01em;
+      }
+      img { max-width: 100%; display: block; }
+      a { color: var(--ink); }
+      figure { margin: 0; }
+      .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+
+      h1, h2, h3 { font-weight: 400; line-height: 1.2; margin: 0; }
+      h2.sec-title { font-size: clamp(1.7rem, 4vw, 2.3rem); font-weight: 300; letter-spacing: 0.02em; }
+      .sec-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 20px; margin-bottom: 26px; }
+      .sec-head p { color: var(--ink-soft); margin: 6px 0 0; max-width: 560px; font-size: 1rem; }
+      .section { padding: 56px 0 8px; }
+
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        min-height: 48px; padding: 12px 30px; border-radius: 4px;
+        background: var(--lilac); color: var(--lilac-ink);
+        font-family: inherit; font-size: 1rem; font-weight: 500; letter-spacing: 0.03em;
+        text-decoration: none; border: 1px solid transparent; cursor: pointer;
+      }
+      .btn:hover { background: var(--lilac-hover); }
+      .btn-ghost { background: transparent; color: var(--ink); border-color: var(--ink-soft); }
+      .btn-ghost:hover { background: var(--panel); color: var(--ink); }
+      .btn-small { min-height: 42px; padding: 8px 20px; font-size: 0.95rem; }
+
+      /* ---------- 1. Faixa superior ---------- */
+      .topbar {
+        background: var(--lilac-bar); color: var(--ink);
+        text-align: center; font-size: 0.92rem; letter-spacing: 0.04em;
+        padding: 9px 16px;
+      }
+
+      /* ---------- 2. Cabeçalho ---------- */
+      .site-header {
+        position: sticky; top: 0; z-index: 30;
+        background: var(--header-bg); border-bottom: 1px solid var(--line);
+        padding: 18px 0 10px; text-align: center;
+      }
+      .logo {
+        font-family: "Great Vibes", cursive; font-weight: 400;
+        font-size: clamp(2.4rem, 7vw, 3.4rem); line-height: 1.1;
+        color: var(--ink); text-decoration: none; display: inline-block; padding: 2px 10px;
+      }
+      .main-nav { margin-top: 8px; }
+      .main-nav ul {
+        list-style: none; margin: 0; padding: 0;
+        display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 6px;
+      }
+      .main-nav a {
+        display: inline-block; padding: 8px 12px; text-decoration: none;
+        font-size: 1rem; color: var(--ink-soft); letter-spacing: 0.02em;
+      }
+      .main-nav a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+      .main-nav a.active { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+
+      /* ---------- 3. Banner de abertura ---------- */
+      .hero { position: relative; overflow: hidden; background: var(--lilac-bar); }
+      .hero-slides { position: relative; aspect-ratio: 4 / 3; }
+      @media (min-width: 760px) { .hero-slides { aspect-ratio: 21 / 9; } }
+      .hero-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 0.9s ease; }
+      .hero-slide.on { opacity: 1; }
+      .hero-slide img { width: 100%; height: 100%; object-fit: cover; }
+      .hero-overlay {
+        position: absolute; inset: 0; z-index: 2;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        text-align: center; padding: 24px; gap: 18px;
+        background: rgba(255, 255, 255, 0.45); color: var(--ink);
+      }
+      .hero-overlay .colecao-nome { font-size: clamp(1.9rem, 6vw, 3.4rem); font-weight: 300; letter-spacing: 0.02em; line-height: 1.15; text-shadow: 0 1px 14px rgba(255,255,255,0.75); }
+      .hero-overlay p { margin: 0; max-width: 520px; font-size: 1.05rem; text-shadow: 0 1px 8px rgba(255,255,255,0.85); }
+      .hero-controls {
+        display: flex; align-items: center; justify-content: center; gap: 18px;
+        padding: 10px 0 2px; color: var(--ink-soft); font-size: 0.95rem;
+      }
+      .hero-controls button {
+        background: none; border: 0; cursor: pointer; color: var(--ink-soft);
+        font-size: 1.25rem; line-height: 1; padding: 8px 10px; min-width: 40px;
+        font-family: inherit;
+      }
+      .hero-controls button:hover { color: var(--ink); }
+
+      /* ---------- 4/6. Cartões de produto ---------- */
+      .produtos { display: grid; gap: 34px 22px; }
+      @media (min-width: 640px) { .produtos { grid-template-columns: 1fr 1fr; } }
+      @media (min-width: 960px) { .produtos.cols-3 { grid-template-columns: repeat(3, 1fr); } }
+      .produto { display: flex; flex-direction: column; }
+      .produto button.thumb { padding: 0; border: 0; background: none; cursor: zoom-in; min-height: 0; }
+      .produto img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 2px; }
+      .produto img.pos-alta { object-position: center 18%; }
+      .produto img.ambiente { aspect-ratio: 3 / 4; }
+      .produto-info { padding-top: 14px; display: flex; flex-direction: column; gap: 3px; flex: 1; }
+      .produto-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+      .produto h3 { font-size: 1.12rem; font-weight: 400; }
+      .chip {
+        flex: none; background: var(--chip-bg); color: var(--chip-ink);
+        font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+        padding: 3px 9px; border-radius: 999px; margin-top: 3px;
+      }
+      .chip.disp { background: var(--chip-disp-bg); color: var(--chip-disp-ink); }
+      .produto .spec { color: var(--ink-soft); font-size: 0.95rem; margin: 0; }
+      .produto .desc { color: var(--ink-soft); font-size: 0.98rem; margin: 2px 0 0; }
+      .produto .price { font-size: 1.05rem; margin: 6px 0 0; }
+      .produto .price strong { font-weight: 600; }
+      .produto .btn { margin-top: 12px; align-self: flex-start; }
+      .kit { background: var(--panel); border-radius: 4px; padding: 12px 16px; margin-top: 10px; }
+      .kit .kit-title { margin: 0 0 5px; font-size: 0.92rem; font-weight: 600; letter-spacing: 0.03em; }
+      .kit ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+      .kit li { font-size: 0.93rem; color: var(--ink-soft); }
+      .kit li::before { content: "✓"; color: var(--lilac); font-weight: 600; margin-right: 7px; }
+      .buy-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+      .buy-actions .btn { margin-top: 0; }
+
+      /* ---------- História e detalhes de cada quadro ---------- */
+      .historia { background: var(--panel); border-radius: 4px; padding: 13px 16px; margin-top: 12px; }
+      .historia h4 { margin: 0 0 5px; font-size: 0.9rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--chip-ink); }
+      .historia p { margin: 0; font-size: 0.97rem; color: var(--ink-soft); }
+      .detalhes { margin-top: 12px; }
+      .detalhes h4 { margin: 0 0 6px; font-size: 0.9rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--chip-ink); }
+      .detalhes ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+      .detalhes li { font-size: 0.94rem; color: var(--ink-soft); }
+      .detalhes li strong { color: var(--ink); font-weight: 500; }
+      .buy-note { font-size: 0.88rem; color: var(--ink-soft); margin: 9px 0 0; }
+      .ver-tudo { text-align: center; margin-top: 36px; }
+      .aviso-exemplos {
+        margin-top: 30px; background: var(--panel); border-radius: 4px;
+        padding: 18px 22px; color: var(--ink-soft); font-size: 0.98rem; text-align: center;
+      }
+      .aviso-exemplos strong { color: var(--ink); font-weight: 500; }
+
+      /* ---------- 5. Blocos de serviço (split) ---------- */
+      .split { display: grid; margin-top: 56px; }
+      @media (min-width: 820px) { .split { grid-template-columns: 1fr 1fr; } }
+      .split img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 4 / 3; }
+      @media (min-width: 820px) { .split img { aspect-ratio: auto; min-height: 380px; } }
+      .split-panel {
+        background: var(--panel); display: flex; flex-direction: column;
+        align-items: center; justify-content: center; text-align: center;
+        padding: 44px 34px; gap: 14px;
+      }
+      .split-panel.sage { background: var(--panel-sage); }
+      .split-panel h2, .split-panel h3 { font-size: clamp(1.6rem, 4vw, 2.2rem); font-weight: 300; }
+      .split-panel p { margin: 0; color: var(--ink-soft); max-width: 420px; }
+      @media (min-width: 820px) { .split.flip .split-panel { order: -1; } }
+
+      /* ---------- Como seu quadro chega ---------- */
+      .chega { display: grid; margin-top: 56px; }
+      @media (min-width: 820px) { .chega { grid-template-columns: 5fr 6fr; } }
+      .chega img { width: 100%; display: block; }
+      .chega-list { list-style: none; margin: 0; padding: 0; text-align: left; display: grid; gap: 7px; max-width: 420px; width: 100%; }
+      .chega-list li { font-size: 1rem; color: var(--ink-soft); }
+      .chega-list li::before { content: "✓"; color: var(--lilac); font-weight: 600; margin-right: 8px; }
+      .chega-note { font-size: 0.95rem; }
+
+      .steps { display: grid; gap: 26px 22px; margin-top: 8px; }
+      @media (min-width: 640px) { .steps { grid-template-columns: 1fr 1fr; } }
+      @media (min-width: 1020px) { .steps { grid-template-columns: repeat(4, 1fr); } }
+      .step { text-align: center; padding: 6px 10px; }
+      .step .num {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 40px; height: 40px; border-radius: 50%;
+        border: 1px solid var(--lilac); color: var(--lilac);
+        font-size: 1.1rem; font-weight: 500; margin-bottom: 12px;
+      }
+      .step h3 { font-size: 1.1rem; font-weight: 500; margin-bottom: 5px; }
+      .step p { margin: 0; color: var(--ink-soft); font-size: 0.97rem; }
+
+      /* ---------- Lojas ---------- */
+      .lojas { display: grid; gap: 22px; }
+      @media (min-width: 700px) { .lojas { grid-template-columns: 1fr 1fr; } }
+      .loja { background: var(--panel); border-radius: 4px; padding: 28px; text-align: center; }
+      .loja.sage { background: var(--panel-sage); }
+      .loja h3 { font-size: 1.3rem; font-weight: 400; margin-bottom: 6px; }
+      .loja p { margin: 0 0 14px; color: var(--ink-soft); font-size: 0.98rem; }
+      .loja .status {
+        display: inline-block; background: var(--bg); color: var(--ink);
+        font-size: 0.88rem; font-weight: 500; letter-spacing: 0.04em;
+        padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line);
+      }
+
+      /* ---------- Sobre ---------- */
+      .sobre-panel p { text-align: center; }
+      .seguidores { font-size: 1.02rem; color: var(--ink); }
+      .social-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+
+      /* ---------- Ícones de redes sociais ---------- */
+      .social-icons { display: flex; gap: 12px; justify-content: center; margin-top: 16px; }
+      .social-icons a {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 48px; height: 48px; border-radius: 50%;
+        border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+        text-decoration: none;
+      }
+      .social-icons a:hover { background: var(--lilac); border-color: var(--lilac); color: #fff; }
+      .social-icons svg { width: 22px; height: 22px; display: block; }
+
+      /* ---------- Contato ---------- */
+      .contato-cards { display: grid; gap: 22px; }
+      @media (min-width: 700px) { .contato-cards { grid-template-columns: 1fr 1fr 1fr; } }
+      .contato-card { background: var(--panel); border-radius: 4px; padding: 28px 24px; text-align: center; }
+      .contato-card.sage { background: var(--panel-sage); }
+      .contato-card .c-icon {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 58px; height: 58px; border-radius: 50%;
+        background: var(--bg); color: var(--lilac); margin-bottom: 12px;
+      }
+      .contato-card .c-icon svg { width: 27px; height: 27px; display: block; }
+      .contato-card h3 { font-size: 1.25rem; font-weight: 400; margin-bottom: 4px; }
+      .contato-card .handle { font-weight: 500; color: var(--ink); margin: 0 0 6px; }
+      .contato-card p { margin: 0 0 16px; color: var(--ink-soft); font-size: 0.97rem; }
+
+      /* ---------- Newsletter visual ---------- */
+      .novidades { text-align: center; padding: 60px 20px 8px; max-width: 560px; margin: 0 auto; }
+      .novidades h2 { font-size: 1.5rem; font-weight: 300; }
+      .novidades p { color: var(--ink-soft); margin: 10px 0 20px; }
+
+      /* ---------- 8. Rodapé ---------- */
+      footer { margin-top: 64px; border-top: 1px solid var(--line); padding: 46px 0 40px; }
+      footer .quick { text-align: center; margin-bottom: 38px; }
+      footer .quick h2 { font-family: "Great Vibes", cursive; font-size: 2rem; font-weight: 400; margin-bottom: 14px; }
+      footer .quick ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 22px; }
+      footer .quick a { text-decoration: none; color: var(--ink-soft); padding: 6px 2px; display: inline-block; }
+      footer .quick a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+      footer .cols { display: grid; gap: 26px; }
+      @media (min-width: 760px) { footer .cols { grid-template-columns: 1fr 1fr 1fr; } }
+      footer h3 { font-size: 1.05rem; font-weight: 500; margin-bottom: 10px; }
+      footer p, footer li { color: var(--ink-soft); font-size: 0.97rem; }
+      footer p { margin: 0 0 8px; }
+      footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
+      footer .cols a { color: var(--ink-soft); text-decoration: none; font-weight: 500; display: inline-block; padding: 3px 0; }
+      footer .cols a:hover { color: var(--ink); text-decoration: underline; }
+      footer .cols a svg { width: 16px; height: 16px; vertical-align: -3px; margin-right: 6px; }
+      .fineprint { margin-top: 34px; padding-top: 18px; border-top: 1px solid var(--line); text-align: center; font-size: 0.88rem; color: var(--ink-soft); }
+
+      /* ---------- Barra móvel ---------- */
+      .mobile-bar { display: none; }
+      @media (max-width: 640px) {
+        .mobile-bar {
+          display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+          background: var(--header-bg); border-top: 1px solid var(--line);
+          padding: 10px 16px calc(10px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        }
+        .mobile-bar-inner { display: flex; gap: 10px; }
+        .mobile-bar-inner .btn { flex: 1; padding-left: 10px; padding-right: 10px; }
+        body { padding-bottom: calc(84px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+      }
+
+      /* ---------- Lightbox ---------- */
+      .lightbox {
+        position: fixed; inset: 0; z-index: 60; display: none;
+        background: rgba(14, 9, 20, 0.9);
+        align-items: center; justify-content: center; padding: 20px;
+      }
+      .lightbox.open { display: flex; }
+      .lightbox figure { max-width: 1020px; width: 100%; max-height: 90vh; overflow-y: auto; }
+      @media (min-width: 860px) {
+        .lightbox figure { display: grid; grid-template-columns: 1.05fr 1fr; gap: 22px; align-items: start; }
+      }
+      .lightbox img { width: 100%; max-height: 62vh; object-fit: contain; border-radius: 4px; background: #000; }
+      @media (min-width: 860px) { .lightbox img { max-height: 86vh; } }
+      .lb-info { color: #f3edfa; padding-top: 6px; }
+      .lb-info strong.lb-title { font-size: 1.45rem; font-weight: 400; line-height: 1.25; display: block; }
+      .lb-price { font-size: 1.08rem; margin: 8px 0 0; }
+      .lb-price b { font-weight: 600; }
+      .lb-badge {
+        display: inline-block; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;
+        background: rgba(255,255,255,0.16); color: #f3edfa; padding: 3px 10px; border-radius: 999px; margin-left: 8px; vertical-align: middle;
+      }
+      .lb-info h4 { margin: 18px 0 5px; font-size: 0.88rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #cdbce0; }
+      .lb-info p.lb-story { margin: 0; font-size: 0.99rem; line-height: 1.6; color: #e9e2f2; }
+      .lb-info ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+      .lb-info li { font-size: 0.95rem; color: #e9e2f2; }
+      .lb-info li::before { content: "✓"; color: #bfa8dd; font-weight: 600; margin-right: 7px; }
+      .lb-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+      .lb-actions .btn-insta { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.55); }
+      .lb-note { font-size: 0.88rem; color: #cfc4de; margin: 12px 0 0; }
+      .lightbox .close {
+        position: absolute; top: 14px; right: 14px;
+        width: 44px; height: 44px; border-radius: 50%; border: 0; cursor: pointer;
+        background: rgba(255,255,255,0.14); color: #fff; font-size: 1.3rem; line-height: 1;
+      }
+      .lightbox .btn { background: #fff; color: #241a30; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .hero-slide { transition: none; }
+      }
+      /* Formulário de pedido personalizado */
+      .pedido-form {
+        background: var(--panel, #f6f1fa); border-radius: 18px; padding: 28px;
+        display: grid; gap: 16px; max-width: 720px; margin: 0 auto;
+      }
+      .pedido-form .linha { display: grid; gap: 16px; }
+      @media (min-width: 700px) { .pedido-form .linha.dupla { grid-template-columns: 1fr 1fr; } }
+      .pedido-form label { display: grid; gap: 6px; font-size: 0.95rem; color: var(--ink); }
+      .pedido-form input, .pedido-form select, .pedido-form textarea {
+        font: inherit; padding: 12px 14px; border-radius: 10px;
+        border: 1px solid var(--lilac); background: #fff; color: var(--ink); width: 100%;
+      }
+      .pedido-form textarea { resize: vertical; }
+      .pedido-acoes { display: flex; flex-wrap: wrap; gap: 12px; }
+      .pedido-nota { font-size: 0.9rem; color: var(--ink-soft); margin: 0; }
+    </style>
+      <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1048641569412087" crossorigin="anonymous"></script>
+  </head>
+<body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <symbol id="icon-instagram" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.1"/></g>
+        <circle cx="17.3" cy="6.7" r="1.35" fill="currentColor"/>
+      </symbol>
+      <symbol id="icon-tiktok" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+      </symbol>
+    </svg>
+
+    <!-- 1. FAIXA SUPERIOR -->
+    <div class="topbar">Feito à mão em Itapoá/SC &nbsp;·&nbsp; Envio para todo o Brasil</div>
+
+    <!-- 2. CABEÇALHO -->
+    <header class="site-header">
+      <a class="logo" href="index.html">Art by Isa</a>
+      <nav class="main-nav" aria-label="Menu principal">
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a class="active" href="#colecao">Coleção</a></li>
+          <li><a href="#quadros">Quadros</a></li>
+          <li><a href="gamer.html">Gamer</a></li>
+          <li><a href="virais.html">Virais</a></li>
+          <li><a href="#pedido">Encomendas</a></li>
+          <li><a href="index.html#sobre">Sobre mim</a></li>
+          <li><a href="index.html#contato">Contato</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+<!-- 4. ORIGINAIS / COLEÇÃO -->
+      <section class="section" id="colecao">
+        <div class="wrap">
+          <div class="sec-head">
+            <div>
+              <h2 class="sec-title">Originais</h2>
+              <p>As paisagens que eu mais gosto de pintar: campos, água e céu. Os quatro primeiros quadros abaixo já estão prontos e disponíveis — mostro cada um ambientado numa parede clara, pra você imaginar como ele fica na sua casa. O de 16 × 22 cm sai por R$ 119,90 e o de 20 × 30 cm por R$ 139,90, já com tudo que acompanha o quadro, e você compra direto aqui pelo site, com Pix ou cartão na página segura do Mercado Pago.</p>
+            </div>
+          </div>
+
+          <div class="produtos cols-3">
+            <article class="produto">
+              <button class="thumb" type="button" data-full="img-04.webp" data-title="Rio entre Montanhas" aria-label="Ampliar a pintura Rio entre Montanhas">
+                <img class="ambiente" src="img-26.webp" alt="Quadro Rio entre Montanhas no mini cavalete branco, com a caixa de presente aberta ao fundo e, na frente, o marcador impresso com a arte da obra e tassel lilás" loading="lazy" />
+              </button>
+              <div class="produto-info">
+                <div class="produto-top">
+                  <h3>Rio entre Montanhas | Pintura Original</h3>
+                  <span class="chip disp">Disponível</span>
+                </div>
+                <p class="desc">Um rio azul descendo pelo campo verde cheio de florzinhas amarelas, com pinheiros e uma montanha de neve ao fundo, sob uma estrela bem brilhante.</p>
+                <div class="historia">
+                  <h4>A história desse quadro</h4>
+                  <p>Pintei esse vale pensando num lugar onde o tempo anda devagar: o rio desce azul pelo meio do campo, as florzinhas amarelas tomam conta da grama e a montanha com neve no topo vigia tudo de longe. A estrela brilhante no céu é o toque de sonho da cena — um quadro para quem quer um cantinho de calma na parede.</p>
+                </div>
+                <div class="detalhes">
+                  <h4>Detalhes</h4>
+                  <ul>
+                    <li><strong>Tamanho:</strong> 16 × 22 cm</li>
+                    <li><strong>Técnica:</strong> guache e tinta acrílica sobre tela</li>
+                    <li><strong>Peça única:</strong> original pintado e assinado à mão — não é impressão</li>
+                    <li><strong>Acompanha:</strong> mini cavalete 3D, ganchinho 3D de parede, marcador impresso com a arte da obra (brinde), certificado assinado e cartão da obra</li>
+                    <li><strong>Para expor:</strong> no cavalete que acompanha ou pendurado na parede</li>
+                    <li><strong>Cuidados:</strong> longe de sol direto e umidade; limpar só com pano seco e macio</li>
+                    <li><strong>Envio:</strong> para todo o Brasil, bem embalado e protegido</li>
+                  </ul>
+                </div>
+                <p class="spec">Pintura sobre tela · 16 × 22 cm</p>
+                <p class="price"><strong>R$ 119,90</strong></p>
+                <div class="kit">
+                  <p class="kit-title">Já acompanha o quadro:</p>
+                  <ul>
+                    <li>Quadro original assinado</li>
+                    <li>Mini cavalete 3D para apoiar</li>
+                    <li>Ganchinho 3D para pendurar na parede</li>
+                    <li>Marcador impresso com a arte da obra (brinde)</li>
+                    <li>Certificado assinado</li>
+                    <li>Cartão da obra</li>
+                  </ul>
+                </div>
+                <div class="buy-actions">
+                  <a class="btn btn-small" href="https://mpago.la/24rdTUQ" target="_blank" rel="noopener">Comprar agora</a>
+                  <a class="btn btn-small btn-ghost" href="https://ig.me/m/isaavarella_" target="_blank" rel="noopener">Instagram</a>
+                </div>
+                <p class="buy-note">Pagamento por Pix ou cartão na página segura do Mercado Pago. Envio para todo o Brasil. Para encomendas e dúvidas, me chama no Instagram.</p>
+              </div>
+            </article>
+
+            <article class="produto">
+              <button class="thumb" type="button" data-full="img-06.webp" data-title="Casinha na Neve" aria-label="Ampliar a pintura Casinha na Neve">
+                <img class="ambiente" src="img-27.webp" alt="Quadro Casinha na Neve no mini cavalete branco, com a caixa de presente aberta ao fundo e, na frente, o marcador impresso com a arte da obra e tassel lilás" loading="lazy" />
+              </button>
+              <div class="produto-info">
+                <div class="produto-top">
+                  <h3>Casinha na Neve | Pintura Original</h3>
+                  <span class="chip disp">Disponível</span>
+                </div>
+                <p class="desc">Uma noite de neve caindo, com a casinha de janelas acesas no meio dos pinheiros, a lua no céu e um lampião aceso pendurado no galho da árvore.</p>
+                <div class="historia">
+                  <h4>A história desse quadro</h4>
+                  <p>Lá fora é uma noite fria, mas dentro da casinha está quentinho: as janelas acesas, a neve caindo de mansinho entre os pinheiros e o lampião pendurado no galho iluminando o caminho. Com a lua no céu, a cena fica com cara de história de inverno — daquelas que a gente queria morar dentro.</p>
+                </div>
+                <div class="detalhes">
+                  <h4>Detalhes</h4>
+                  <ul>
+                    <li><strong>Tamanho:</strong> 20 × 30 cm</li>
+                    <li><strong>Técnica:</strong> guache e tinta acrílica sobre tela</li>
+                    <li><strong>Peça única:</strong> original pintado e assinado à mão — não é impressão</li>
+                    <li><strong>Acompanha:</strong> mini cavalete 3D, ganchinho 3D de parede, marcador impresso com a arte da obra (brinde), certificado assinado e cartão da obra</li>
+                    <li><strong>Para expor:</strong> no cavalete que acompanha ou pendurado na parede</li>
+                    <li><strong>Cuidados:</strong> longe de sol direto e umidade; limpar só com pano seco e macio</li>
+                    <li><strong>Envio:</strong> para todo o Brasil, bem embalado e protegido</li>
+                  </ul>
+                </div>
+                <p class="spec">Pintura sobre tela · 20 × 30 cm</p>
+                <p class="price"><strong>R$ 139,90</strong></p>
+                <div class="kit">
+                  <p class="kit-title">Já acompanha o quadro:</p>
+                  <ul>
+                    <li>Quadro original assinado</li>
+                    <li>Mini cavalete 3D para apoiar</li>
+                    <li>Ganchinho 3D para pendurar na parede</li>
+                    <li>Marcador impresso com a arte da obra (brinde)</li>
+                    <li>Certificado assinado</li>
+                    <li>Cartão da obra</li>
+                  </ul>
+                </div>
+                <div class="buy-actions">
+                  <a class="btn btn-small" href="https://mpago.la/1XKa2eb" target="_blank" rel="noopener">Comprar agora</a>
+                  <a class="btn btn-small btn-ghost" href="https://ig.me/m/isaavarella_" target="_blank" rel="noopener">Instagram</a>
+                </div>
+                <p class="buy-note">Pagamento por Pix ou cartão na página segura do Mercado Pago. Envio para todo o Brasil. Para encomendas e dúvidas, me chama no Instagram.</p>
+              </div>
+            </article>
+
+            <article class="produto">
+              <button class="thumb" type="button" data-full="img-08.webp" data-title="Cerejeira no Lago" aria-label="Ampliar a pintura Cerejeira no Lago">
+                <img class="ambiente" src="img-28.webp" alt="Quadro Cerejeira no Lago no mini cavalete branco, com a caixa de presente aberta ao fundo e, na frente, o marcador impresso com a arte da obra e tassel lilás" loading="lazy" />
+              </button>
+              <div class="produto-info">
+                <div class="produto-top">
+                  <h3>Cerejeira no Lago | Pintura Original</h3>
+                  <span class="chip disp">Disponível</span>
+                </div>
+                <p class="desc">Uma cerejeira de copa rosa bem cheia na beirinha do lago verde-água, com pétalas caídas na grama e nuvens rosas no céu azul.</p>
+                <div class="historia">
+                  <h4>A história desse quadro</h4>
+                  <p>Uma cerejeira em flor na beirinha do lago: a copa rosa bem cheia, as pétalas caídas na grama e até as nuvens do céu azul entraram no tom rosa para combinar. É a cena mais delicada da coleção, feita para deixar o ambiente leve — combina demais com quarto, cantinho de leitura e presente para quem ama flores.</p>
+                </div>
+                <div class="detalhes">
+                  <h4>Detalhes</h4>
+                  <ul>
+                    <li><strong>Tamanho:</strong> 20 × 30 cm</li>
+                    <li><strong>Técnica:</strong> guache e tinta acrílica sobre tela</li>
+                    <li><strong>Peça única:</strong> original pintado e assinado à mão — não é impressão</li>
+                    <li><strong>Acompanha:</strong> mini cavalete 3D, ganchinho 3D de parede, marcador impresso com a arte da obra (brinde), certificado assinado e cartão da obra</li>
+                    <li><strong>Para expor:</strong> no cavalete que acompanha ou pendurado na parede</li>
+                    <li><strong>Cuidados:</strong> longe de sol direto e umidade; limpar só com pano seco e macio</li>
+                    <li><strong>Envio:</strong> para todo o Brasil, bem embalado e protegido</li>
+                  </ul>
+                </div>
+                <p class="spec">Pintura sobre tela · 20 × 30 cm</p>
+                <p class="price"><strong>R$ 139,90</strong></p>
+                <div class="kit">
+                  <p class="kit-title">Já acompanha o quadro:</p>
+                  <ul>
+                    <li>Quadro original assinado</li>
+                    <li>Mini cavalete 3D para apoiar</li>
+                    <li>Ganchinho 3D para pendurar na parede</li>
+                    <li>Marcador impresso com a arte da obra (brinde)</li>
+                    <li>Certificado assinado</li>
+                    <li>Cartão da obra</li>
+                  </ul>
+                </div>
+                <div class="buy-actions">
+                  <a class="btn btn-small" href="https://mpago.la/1XKa2eb" target="_blank" rel="noopener">Comprar agora</a>
+                  <a class="btn btn-small btn-ghost" href="https://ig.me/m/isaavarella_" target="_blank" rel="noopener">Instagram</a>
+                </div>
+                <p class="buy-note">Pagamento por Pix ou cartão na página segura do Mercado Pago. Envio para todo o Brasil. Para encomendas e dúvidas, me chama no Instagram.</p>
+              </div>
+            </article>
+
+            <article class="produto">
+              <button class="thumb" type="button" data-full="img-10.webp" data-title="Galáxia sobre o Lago" aria-label="Ampliar a pintura Galáxia sobre o Lago">
+                <img class="ambiente" src="img-29.webp" alt="Quadro Galáxia sobre o Lago no mini cavalete branco, com a caixa de presente aberta ao fundo e, na frente, o marcador impresso com a arte da obra e tassel lilás" loading="lazy" />
+              </button>
+              <div class="produto-info">
+                <div class="produto-top">
+                  <h3>Galáxia sobre o Lago | Pintura Original</h3>
+                  <span class="chip disp">Disponível</span>
+                </div>
+                <p class="desc">Um buraco negro com anel laranja brilhante no meio de um céu de galáxia cheio de estrelas, refletido num lago verde-água cercado de pinheiros.</p>
+                <div class="historia">
+                  <h4>A história desse quadro</h4>
+                  <p>E se o céu abrisse uma janela para o espaço bem em cima de um lago calmo? O anel laranja brilhante no meio da galáxia roxa e azul se reflete na água verde, cercado pelos pinheiros escuros. É o quadro mais misterioso da coleção, para quem gosta de olhar para o céu e imaginar o que tem lá longe.</p>
+                </div>
+                <div class="detalhes">
+                  <h4>Detalhes</h4>
+                  <ul>
+                    <li><strong>Tamanho:</strong> 20 × 30 cm</li>
+                    <li><strong>Técnica:</strong> guache e tinta acrílica sobre tela</li>
+                    <li><strong>Peça única:</strong> original pintado e assinado à mão — não é impressão</li>
+                    <li><strong>Acompanha:</strong> mini cavalete 3D, ganchinho 3D de parede, marcador impresso com a arte da obra (brinde), certificado assinado e cartão da obra</li>
+                    <li><strong>Para expor:</strong> no cavalete que acompanha ou pendurado na parede</li>
+                    <li><strong>Cuidados:</strong> longe de sol direto e umidade; limpar só com pano seco e macio</li>
+                    <li><strong>Envio:</strong> para todo o Brasil, bem embalado e protegido</li>
+                  </ul>
+                </div>
+                <p class="spec">Pintura sobre tela · 20 × 30 cm</p>
+                <p class="price"><strong>R$ 139,90</strong></p>
+                <div class="kit">
+                  <p class="kit-title">Já acompanha o quadro:</p>
+                  <ul>
+                    <li>Quadro original assinado</li>
+                    <li>Mini cavalete 3D para apoiar</li>
+                    <li>Ganchinho 3D para pendurar na parede</li>
+                    <li>Marcador impresso com a arte da obra (brinde)</li>
+                    <li>Certificado assinado</li>
+                    <li>Cartão da obra</li>
+                  </ul>
+                </div>
+                <div class="buy-actions">
+                  <a class="btn btn-small" href="https://mpago.la/1XKa2eb" target="_blank" rel="noopener">Comprar agora</a>
+                  <a class="btn btn-small btn-ghost" href="https://ig.me/m/isaavarella_" target="_blank" rel="noopener">Instagram</a>
+                </div>
+                <p class="buy-note">Pagamento por Pix ou cartão na página segura do Mercado Pago. Envio para todo o Brasil. Para encomendas e dúvidas, me chama no Instagram.</p>
+              </div>
+            </article>
+
+            <article class="produto">
+              <button class="thumb" type="button" data-full="img-12.webp" data-title="Campo com Estrada" aria-label="Ampliar a pintura Campo com Estrada">
+                <img src="img-13.webp" alt="Pintura de campo verde com estrada de terra, flores e pôr do sol" loading="lazy" />
+              </button>
+              <div class="produto-info">
+                <div class="produto-top">
+                  <h3>Campo com Estrada | Pintura Original</h3>
+                  <span class="chip">Exemplo</span>
+                </div>
+                <p class="desc">Uma estradinha de terra no meio do campo, com o sol se pondo atrás das montanhas.</p>
+                <div class="historia">
+                  <h4>A história desse quadro</h4>
+                  <p>Uma estradinha de terra cortando o campo verde, indo embora em direção ao pôr do sol rosa e laranja atrás das montanhas. É aquela vontade de pegar a estrada sem pressa, só para ver onde ela termina.</p>
+                </div>
+                <div class="detalhes">
+                  <h4>Detalhes</h4>
+                  <ul>
+                    <li><strong>Tamanho:</strong> 20 × 30 cm</li>
+                    <li><strong>Técnica:</strong> guache sobre tela</li>
+                    <li><strong>Peça única:</strong> original pintado e assinado à mão — não é impressão</li>
+                    <li><strong>Cuidados:</strong> longe de sol direto e umidade; limpar só com pano seco e macio</li>
+                    <li><strong>Envio:</strong> para todo o Brasil, bem embalado e protegido</li>
+                  </ul>
+                </div>
+                <p class="spec">Guache sobre tela · 20 × 30 cm</p>
+                <p class="price">Valor: sob consulta</p>
+                <a class="btn btn-small" href="https://ig.me/m/isaavarella_" target="_blank" rel="noopener">Tenho interesse</a>
+              </div>
+            </article>
+
+            <article class="produto">
+              <button class="thumb" type="button" data-full="img-14.webp" data-title="Lago Roxo" aria-label="Ampliar a pintura Lago Roxo">
+                <img src="img-15.webp" alt="Pintura de lago roxo ao entardecer, com montanhas, píer e barquinho" loading="lazy" />
+              </button>
+              <div class="produto-info">
+                <div class="produto-top">
+                  <h3>Lago Roxo | Pintura Original</h3>
+                  <span class="chip">Exemplo</span>
+                </div>
+                <p class="desc">Um lago em tons de roxo e rosa, com um píer de madeira e um barquinho parado na água.</p>
+                <div class="historia">
+                  <h4>A história desse quadro</h4>
+                  <p>O fim de tarde em tons de roxo e rosa: o píer de madeira avança pela água calma e o barquinho espera parado, sem pressa nenhuma. Uma cena de silêncio bom, daquelas de respirar fundo só de olhar.</p>
+                </div>
+                <div class="detalhes">
+                  <h4>Detalhes</h4>
+                  <ul>
+                    <li><strong>Tamanho:</strong> 20 × 30 cm</li>
+                    <li><strong>Técnica:</strong> tinta acrílica sobre tela</li>
+                    <li><strong>Peça única:</strong> original pintado e assinado à mão — não é impressão</li>
+                    <li><strong>Cuidados:</strong> longe de sol direto e umidade; limpar só com pano seco e macio</li>
+                    <li><strong>Envio:</strong> para todo o Brasil, bem embalado e protegido</li>
+                  </ul>
+                </div>
+                <p class="spec">Acrílica sobre tela · 20 × 30 cm</p>
+                <p class="price">Valor: sob consulta</p>
+                <a class="btn btn-small" href="https://ig.me/m/isaavarella_" target="_blank" rel="noopener">Tenho interesse</a>
+              </div>
+            </article>
+
+            <article class="produto">
+              <button class="thumb" type="button" data-full="img-16.webp" data-title="Mar e Lua" aria-label="Ampliar a pintura Mar e Lua">
+                <img src="img-17.webp" alt="Pintura do mar à noite sob uma lua cheia grande, com reflexo dourado na água" loading="lazy" />
+              </button>
+              <div class="produto-info">
+                <div class="produto-top">
+                  <h3>Mar e Lua | Pintura Original</h3>
+                  <span class="chip">Exemplo</span>
+                </div>
+                <p class="desc">A lua cheia sobre o mar, com o brilho dela espalhado nas ondas.</p>
+                <div class="historia">
+                  <h4>A história desse quadro</h4>
+                  <p>A lua cheia enorme sobre o mar, espalhando um caminho dourado nas ondas. Noite calma, daquelas de sentar na areia e ficar só olhando o brilho da água.</p>
+                </div>
+                <div class="detalhes">
+                  <h4>Detalhes</h4>
+                  <ul>
+                    <li><strong>Tamanho:</strong> 20 × 30 cm</li>
+                    <li><strong>Técnica:</strong> guache sobre tela</li>
+                    <li><strong>Peça única:</strong> original pintado e assinado à mão — não é impressão</li>
+                    <li><strong>Cuidados:</strong> longe de sol direto e umidade; limpar só com pano seco e macio</li>
+                    <li><strong>Envio:</strong> para todo o Brasil, bem embalado e protegido</li>
+                  </ul>
+                </div>
+                <p class="spec">Guache sobre tela · 20 × 30 cm</p>
+                <p class="price">Valor: sob consulta</p>
+                <a class="btn btn-small" href="https://ig.me/m/isaavarella_" target="_blank" rel="noopener">Tenho interesse</a>
+              </div>
+            </article>
+          </div>
+
+          <div class="ver-tudo">
+            <a class="btn" href="#quadros">Ver tudo</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. ENCOMENDAS (bloco de serviço + passos) -->
+      <section id="encomendas">
+        <div class="wrap">
+          <div class="split">
+            <img src="img-19.webp" alt="Pintura Lago Roxo em tons de roxo e rosa, exemplo de encomenda" loading="lazy" />
+            <div class="split-panel">
+              <h2>Encomendas</h2>
+              <p>Quer um quadro com um tema especial, ou dar de presente para alguém? Eu pinto sob encomenda, do esboço até o fim, e vou te mostrando como está ficando.</p>
+              <a class="btn" href="#pedido">Preencher meu pedido aqui</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="wrap section">
+          <div class="sec-head">
+            <div>
+              <h2 class="sec-title">Como funciona</h2>
+              <p>É simples assim, em quatro passos:</p>
+            </div>
+          </div>
+          <div class="steps">
+            <div class="step">
+              <span class="num">1</span>
+              <h3>Pensa no tema</h3>
+              <p>Pode ser uma paisagem, um lugar que você gosta ou uma foto que você tenha. Vale mandar a foto de referência.</p>
+            </div>
+            <div class="step">
+              <span class="num">2</span>
+              <h3>Preenche o pedido aqui no site</h3>
+              <p>Conta sua ideia no formulário aqui embaixo. A gente acerta cores, tamanho e prazo.</p>
+            </div>
+            <div class="step">
+              <span class="num">3</span>
+              <h3>Eu pinto</h3>
+              <p>Faço o quadro à mão, do esboço até o fim, e vou te mostrando como está ficando.</p>
+            </div>
+            <div class="step">
+              <span class="num">4</span>
+              <h3>Você recebe em casa</h3>
+              <p>Quando seca, eu embalo com cuidado e mando para o seu endereço.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="wrap">
+          <div class="split flip">
+            <img src="img-20.webp" alt="Pintura de casinha na neve com janelas acesas, boa ideia para presente" loading="lazy" />
+            <div class="split-panel sage">
+              <h3>Um presente diferente</h3>
+              <p>Quadro pintado à mão é um presente que não se repete: a pessoa recebe uma peça única, feita pensando nela. Preenche o pedido aqui no site que eu te ajudo a escolher o tema.</p>
+              <a class="btn" href="#pedido">Encomendar um presente</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PEDIDO PERSONALIZADO -->
+      <section class="section" id="pedido">
+        <div class="wrap">
+          <div class="sec-head">
+            <div>
+              <h2 class="sec-title">Monte seu pedido</h2>
+              <p>Preenche aqui do seu jeitinho: o que você quer, o tema, as cores e o prazo. No final, é só tocar num dos botões — seu pedido chega pra mim no WhatsApp ou no e-mail, já com tudo preenchido. Se tiver uma foto de referência, anexa ela na conversa que abrir. Prefere pelo Instagram? Sem problema, me chama no direct <a href="https://ig.me/m/isaavarella_" target="_blank" rel="noopener">@isaavarella_</a>.</p>
+            </div>
+          </div>
+
+          <form class="pedido-form" id="form-pedido">
+            <div class="linha dupla">
+              <label>Seu nome *
+                <input type="text" id="p-nome" required placeholder="Como posso te chamar?" />
+              </label>
+              <label>Seu WhatsApp *
+                <input type="tel" id="p-contato" required placeholder="(00) 00000-0000" />
+              </label>
+            </div>
+            <div class="linha dupla">
+              <label>O que você quer? *
+                <select id="p-tipo" required>
+                  <option value="Quadro personalizado">Quadro personalizado</option>
+                  <option value="Quadro para presente (já vai com cavalete, marcador e certificado)">Quadro para presente (já vai com cavalete, marcador e certificado)</option>
+                  <option value="Produto gamer">Produto gamer</option>
+                  <option value="Outro produto feito por mim">Outro produto feito por mim</option>
+                </select>
+              </label>
+              <label>Tamanho do quadro
+                <select id="p-tamanho">
+                  <option value="">Ainda não sei</option>
+                  <option value="16 × 22 cm">16 × 22 cm</option>
+                  <option value="20 × 30 cm">20 × 30 cm</option>
+                  <option value="Outro tamanho">Outro tamanho</option>
+                  <option value="Não é quadro">Não é quadro</option>
+                </select>
+              </label>
+            </div>
+            <label>Me conta sua ideia *
+              <textarea id="p-ideia" rows="4" required placeholder="O tema, o que você imaginou, pra quem é... pode escrever do seu jeito"></textarea>
+            </label>
+            <div class="linha dupla">
+              <label>Cores que você gosta
+                <input type="text" id="p-cores" placeholder="Ex.: rosa, lilás, tons pastel" />
+              </label>
+              <label>Precisa pra quando?
+                <input type="text" id="p-prazo" placeholder="Ex.: aniversário dia 20, sem pressa..." />
+              </label>
+            </div>
+            <label>Recado do cartão (se for presente, eu escrevo à mão pra você)
+              <textarea id="p-recado" rows="2" placeholder="A frase que vai no cartãozinho do presente"></textarea>
+            </label>
+            <div class="pedido-acoes">
+              <button class="btn" type="button" id="btn-whats">Enviar pelo WhatsApp</button>
+              <button class="btn btn-ghost" type="button" id="btn-email">Enviar por e-mail</button>
+            </div>
+            <p class="pedido-nota">Enviando, eu te respondo pra gente acertar os detalhes e o valor antes de eu começar. Nada é cobrado nessa etapa.</p>
+          </form>
+        </div>
+      </section>
+
+      <!-- 6. SEGUNDA SEÇÃO DE PRODUTOS -->
+      <section class="section" id="quadros">
+        <div class="wrap">
+          <div class="sec-head">
+            <div>
+              <h2 class="sec-title">Inverno e aconchego</h2>
+              <p>Neve, casinhas e luz acesa na janela. Cenas calminhas, boas para quarto e sala.</p>
+            </div>
+          </div>
+
+          <div class="produtos">
+            <article class="produto">
+              <button class="thumb" type="button" data-full="img-21.webp" data-title="Casinha na Neve" aria-label="Ampliar a pintura Casinha na Neve">
+                <img class="ambiente" src="img-27.webp" alt="Quadro Casinha na Neve no mini cavalete branco, com a caixa de presente aberta ao fundo e, na frente, o marcador impresso com a arte da obra e tassel lilás" loading="lazy" />
+              </button>
+              <div class="produto-info">
+                <div class="produto-top">
+                  <h3>Casinha na Neve | Pintura Original</h3>
+                  <span class="chip disp">Disponível</span>
+                </div>
+                <p class="desc">Uma casinha quentinha no meio da neve, com fumaça saindo da chaminé.</p>
+                <div class="historia">
+                  <h4>A história desse quadro</h4>
+                  <p>Lá fora é uma noite fria, mas dentro da casinha está quentinho: as janelas acesas, a neve caindo de mansinho entre os pinheiros e o lampião pendurado no galho iluminando o caminho. Com a lua no céu, a cena fica com cara de história de inverno — daquelas que a gente queria morar dentro.</p>
+                </div>
+                <div class="detalhes">
+                  <h4>Detalhes</h4>
+                  <ul>
+                    <li><strong>Tamanho:</strong> 20 × 30 cm</li>
+                    <li><strong>Técnica:</strong> guache e tinta acrílica sobre tela</li>
+                    <li><strong>Peça única:</strong> original pintado e assinado à mão — não é impressão</li>
+                    <li><strong>Acompanha:</strong> mini cavalete 3D, ganchinho 3D de parede, marcador impresso com a arte da obra (brinde), certificado assinado e cartão da obra</li>
+                    <li><strong>Para expor:</strong> no cavalete que acompanha ou pendurado na parede</li>
+                    <li><strong>Cuidados:</strong> longe de sol direto e umidade; limpar só com pano seco e macio</li>
+                    <li><strong>Envio:</strong> para todo o Brasil, bem embalado e protegido</li>
+                  </ul>
+                </div>
+                <p class="spec">Pintura sobre tela · 20 × 30 cm</p>
+                <p class="price"><strong>R$ 139,90</strong></p>
+                <div class="kit">
+                  <p class="kit-title">Já acompanha o quadro:</p>
+                  <ul>
+                    <li>Quadro original assinado</li>
+                    <li>Mini cavalete 3D para apoiar</li>
+                    <li>Ganchinho 3D para pendurar na parede</li>
+                    <li>Marcador impresso com a arte da obra (brinde)</li>
+                    <li>Certificado assinado</li>
+                    <li>Cartão da obra</li>
+                  </ul>
+                </div>
+                <div class="buy-actions">
+                  <a class="btn btn-small" href="https://mpago.la/1XKa2eb" target="_blank" rel="noopener">Comprar agora</a>
+                  <a class="btn btn-small btn-ghost" href="https://ig.me/m/isaavarella_" target="_blank" rel="noopener">Instagram</a>
+                </div>
+                <p class="buy-note">Pagamento por Pix ou cartão na página segura do Mercado Pago. Envio para todo o Brasil. Para encomendas e dúvidas, me chama no Instagram.</p>
+              </div>
+            </article>
+
+            <article class="produto">
+              <button class="thumb" type="button" data-full="img-23.webp" data-title="Mar e Lua" aria-label="Ampliar a pintura Mar e Lua">
+                <img src="img-24.webp" alt="Detalhe da pintura Mar e Lua, com pinceladas em azul e dourado" loading="lazy" />
+              </button>
+              <div class="produto-info">
+                <div class="produto-top">
+                  <h3>Mar e Lua | Pintura Original</h3>
+                  <span class="chip">Exemplo</span>
+                </div>
+                <p class="desc">Para quem gosta de noite calma: a lua cheia refletida na água, em azul e dourado.</p>
+                <div class="historia">
+                  <h4>A história desse quadro</h4>
+                  <p>A lua cheia enorme sobre o mar, espalhando um caminho dourado nas ondas. Noite calma, daquelas de sentar na areia e ficar só olhando o brilho da água.</p>
+                </div>
+                <div class="detalhes">
+                  <h4>Detalhes</h4>
+                  <ul>
+                    <li><strong>Tamanho:</strong> 20 × 30 cm</li>
+                    <li><strong>Técnica:</strong> guache sobre tela</li>
+                    <li><strong>Peça única:</strong> original pintado e assinado à mão — não é impressão</li>
+                    <li><strong>Cuidados:</strong> longe de sol direto e umidade; limpar só com pano seco e macio</li>
+                    <li><strong>Envio:</strong> para todo o Brasil, bem embalado e protegido</li>
+                  </ul>
+                </div>
+                <p class="spec">Guache sobre tela · 20 × 30 cm</p>
+                <p class="price">Valor: sob consulta</p>
+                <a class="btn btn-small" href="https://ig.me/m/isaavarella_" target="_blank" rel="noopener">Tenho interesse</a>
+              </div>
+            </article>
+          </div>
+
+          <p class="aviso-exemplos"><strong>Como funciona por aqui:</strong> quatro quadros desta página são meus de verdade e já estão disponíveis: o <strong>Rio entre Montanhas</strong>, a <strong>Casinha na Neve</strong>, a <strong>Cerejeira no Lago</strong> e a <strong>Galáxia sobre o Lago</strong> (são os que têm o selo "Disponível"). Eles aparecem ambientados numa parede clara, pra você imaginar como ficam na sua casa. Os outros cartões, marcados como "Exemplo", mostram o meu estilo. Os kits dos disponíveis custam R$ 119,90 (o de 16 × 22 cm) e R$ 139,90 (os de 20 × 30 cm), com tudo o que está listado no cartão de cada quadro, e a compra é feita direto aqui pelo site, com Pix ou cartão pelo Mercado Pago.</p>
+        </div>
+      </section>
+
+          </main>
+
+    <!-- 8. RODAPÉ -->
+    <footer>
+      <div class="wrap">
+        <div class="quick">
+          <h2>Links rápidos</h2>
+          <ul>
+            <li><a href="#colecao">Coleção</a></li>
+            <li><a href="#quadros">Quadros</a></li>
+            <li><a href="gamer.html">Gamer</a></li>
+            <li><a href="virais.html">Virais</a></li>
+            <li><a href="#pedido">Encomendas</a></li>
+            <li><a href="index.html#lojas">Onde comprar</a></li>
+            <li><a href="index.html#sobre">Sobre mim</a></li>
+            <li><a href="https://ig.me/m/isaavarella_" target="_blank" rel="noopener">Contato</a></li>
+          </ul>
+        </div>
+        <div class="cols">
+          <div>
+            <h3>Fala comigo</h3>
+            <ul>
+              <li><a href="https://ig.me/m/isaavarella_" target="_blank" rel="noopener">Mensagem no Instagram</a></li>
+              <li><a href="https://www.instagram.com/isaavarella_" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-instagram"/></svg>Instagram · @isaavarella_</a></li>
+              <li><a href="https://www.tiktok.com/@isaavarella" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-tiktok"/></svg>TikTok · @isaavarella</a></li>
+            </ul>
+            <p style="margin-top:10px;">Respondo pelo direct do Instagram. É por lá que a gente acerta pedidos, prazos e pagamento.</p>
+          </div>
+          <div>
+            <h3>Envio</h3>
+            <p>Envio para todo o Brasil, de Itapoá/SC.</p>
+            <p>Cada quadro vai embalado com cuidado, protegido para a viagem, e eu te passo o código de rastreio quando postar.</p>
+            <p>O prazo de pintura de uma encomenda a gente combina antes, no direct.</p>
+          </div>
+          <div>
+            <h3>Informações importantes</h3>
+            <p>Como cada quadro é pintado à mão, as cores podem mudar um pouquinho da foto para o quadro de verdade — é o charme do feito à mão.</p>
+            <p>Se o quadro chegar com algum problema da viagem, me chama no Instagram que a gente resolve juntos.</p>
+          </div>
+        </div>
+        <div class="social-icons" style="margin-top:34px;">
+          <a href="https://www.instagram.com/isaavarella_" target="_blank" rel="noopener" aria-label="Instagram da Isabelle, @isaavarella_"><svg aria-hidden="true"><use href="#icon-instagram"/></svg></a>
+          <a href="https://www.tiktok.com/@isaavarella" target="_blank" rel="noopener" aria-label="TikTok da Isabelle, @isaavarella"><svg aria-hidden="true"><use href="#icon-tiktok"/></svg></a>
+        </div>
+        <p class="fineprint">Art by Isa · Quadros pintados à mão em Itapoá/SC, com guache e acrílica sobre tela. · <a href="privacidade.html">Política de Privacidade</a></p>
+      </div>
+    </footer>
+
+    <div class="mobile-bar">
+      <div class="mobile-bar-inner">
+        <a class="btn" href="#colecao">Ver quadros e comprar</a>
+        <a class="btn btn-ghost" href="https://ig.me/m/isaavarella_" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </div>
+
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Detalhes do quadro">
+      <button class="close" type="button" id="lightbox-close" aria-label="Fechar">×</button>
+      <figure>
+        <img id="lightbox-img" alt="" />
+        <div class="lb-info">
+          <strong class="lb-title" id="lightbox-title"></strong>
+          <p class="lb-price"><span id="lightbox-price"></span><span class="lb-badge" id="lightbox-badge"></span></p>
+          <h4>A história desse quadro</h4>
+          <p class="lb-story" id="lightbox-story"></p>
+          <h4>Detalhes</h4>
+          <ul id="lightbox-details"></ul>
+          <div class="lb-actions">
+            <a class="btn" id="lightbox-buy" href="https://ig.me/m/isaavarella_" target="_blank" rel="noopener">Tenho interesse</a>
+            <a class="btn btn-insta" id="lightbox-insta" href="https://ig.me/m/isaavarella_" target="_blank" rel="noopener">Tirar dúvida no Instagram</a>
+          </div>
+          <p class="lb-note" id="lightbox-note"></p>
+        </div>
+      </figure>
+    </div>
+
+        <script>
+      (function () {
+        /* ---------- Detalhe completo de cada quadro ---------- */
+        var DETALHES_KIT = [
+          'Tamanho: 20 × 30 cm',
+          'Técnica: guache e tinta acrílica sobre tela',
+          'Peça única: original pintado e assinado à mão — não é impressão',
+          'Acompanha: mini cavalete 3D, ganchinho 3D de parede, marcador impresso com a arte da obra (brinde), certificado assinado e cartão da obra',
+          'Para expor: no cavalete que acompanha ou pendurado na parede',
+          'Cuidados: longe de sol direto e umidade; limpar só com pano seco e macio',
+          'Envio: para todo o Brasil, bem embalado e protegido'
+        ];
+        var PRODUTOS = {
+          'Rio entre Montanhas': {
+            disp: true, preco: 'R$ 119,90', link: 'https://mpago.la/24rdTUQ',
+            historia: 'Pintei esse vale pensando num lugar onde o tempo anda devagar: o rio desce azul pelo meio do campo, as florzinhas amarelas tomam conta da grama e a montanha com neve no topo vigia tudo de longe. A estrela brilhante no céu é o toque de sonho da cena — um quadro para quem quer um cantinho de calma na parede.',
+            detalhes: ['Tamanho: 16 × 22 cm', 'Técnica: guache e tinta acrílica sobre tela', 'Peça única: original pintado e assinado à mão — não é impressão', 'Acompanha: mini cavalete 3D, ganchinho 3D de parede, marcador impresso com a arte da obra (brinde), certificado assinado e cartão da obra', 'Para expor: no cavalete que acompanha ou pendurado na parede', 'Cuidados: longe de sol direto e umidade; limpar só com pano seco e macio', 'Envio: para todo o Brasil, bem embalado e protegido']
+          },
+          'Casinha na Neve': {
+            disp: true, preco: 'R$ 139,90',
+            historia: 'Lá fora é uma noite fria, mas dentro da casinha está quentinho: as janelas acesas, a neve caindo de mansinho entre os pinheiros e o lampião pendurado no galho iluminando o caminho. Com a lua no céu, a cena fica com cara de história de inverno — daquelas que a gente queria morar dentro.',
+            detalhes: DETALHES_KIT
+          },
+          'Cerejeira no Lago': {
+            disp: true, preco: 'R$ 139,90',
+            historia: 'Uma cerejeira em flor na beirinha do lago: a copa rosa bem cheia, as pétalas caídas na grama e até as nuvens do céu azul entraram no tom rosa para combinar. É a cena mais delicada da coleção, feita para deixar o ambiente leve — combina demais com quarto, cantinho de leitura e presente para quem ama flores.',
+            detalhes: DETALHES_KIT
+          },
+          'Galáxia sobre o Lago': {
+            disp: true, preco: 'R$ 139,90',
+            historia: 'E se o céu abrisse uma janela para o espaço bem em cima de um lago calmo? O anel laranja brilhante no meio da galáxia roxa e azul se reflete na água verde, cercado pelos pinheiros escuros. É o quadro mais misterioso da coleção, para quem gosta de olhar para o céu e imaginar o que tem lá longe.',
+            detalhes: DETALHES_KIT
+          },
+          'Campo com Estrada': {
+            disp: false, preco: 'Valor: sob consulta',
+            historia: 'Uma estradinha de terra cortando o campo verde, indo embora em direção ao pôr do sol rosa e laranja atrás das montanhas. É aquela vontade de pegar a estrada sem pressa, só para ver onde ela termina.',
+            detalhes: ['Tamanho: 20 × 30 cm', 'Técnica: guache sobre tela', 'Peça única: original pintado e assinado à mão — não é impressão', 'Cuidados: longe de sol direto e umidade; limpar só com pano seco e macio', 'Envio: para todo o Brasil, bem embalado e protegido']
+          },
+          'Lago Roxo': {
+            disp: false, preco: 'Valor: sob consulta',
+            historia: 'O fim de tarde em tons de roxo e rosa: o píer de madeira avança pela água calma e o barquinho espera parado, sem pressa nenhuma. Uma cena de silêncio bom, daquelas de respirar fundo só de olhar.',
+            detalhes: ['Tamanho: 20 × 30 cm', 'Técnica: tinta acrílica sobre tela', 'Peça única: original pintado e assinado à mão — não é impressão', 'Cuidados: longe de sol direto e umidade; limpar só com pano seco e macio', 'Envio: para todo o Brasil, bem embalado e protegido']
+          },
+          'Mar e Lua': {
+            disp: false, preco: 'Valor: sob consulta',
+            historia: 'A lua cheia enorme sobre o mar, espalhando um caminho dourado nas ondas. Noite calma, daquelas de sentar na areia e ficar só olhando o brilho da água.',
+            detalhes: ['Tamanho: 20 × 30 cm', 'Técnica: guache sobre tela', 'Peça única: original pintado e assinado à mão — não é impressão', 'Cuidados: longe de sol direto e umidade; limpar só com pano seco e macio', 'Envio: para todo o Brasil, bem embalado e protegido']
+          }
+        };
+
+        var lightbox = document.getElementById('lightbox');
+        var img = document.getElementById('lightbox-img');
+        var title = document.getElementById('lightbox-title');
+        var priceEl = document.getElementById('lightbox-price');
+        var badgeEl = document.getElementById('lightbox-badge');
+        var storyEl = document.getElementById('lightbox-story');
+        var detailsEl = document.getElementById('lightbox-details');
+        var noteEl = document.getElementById('lightbox-note');
+        var closeBtn = document.getElementById('lightbox-close');
+        var buyBtn = document.getElementById('lightbox-buy');
+        var instaBtn = document.getElementById('lightbox-insta');
+
+        function open(src, name, buy) {
+          var p = PRODUTOS[name] || {};
+          var disponivel = (typeof p.disp === 'boolean') ? p.disp : buy;
+          img.src = src;
+          img.alt = 'Pintura ' + name + ' ampliada';
+          title.textContent = name + ' | Pintura Original';
+          priceEl.innerHTML = '';
+          var b = document.createElement('b');
+          b.textContent = p.preco || (disponivel ? 'R$ 139,90' : 'Valor: sob consulta');
+          priceEl.appendChild(b);
+          badgeEl.textContent = disponivel ? 'Disponível' : 'Exemplo';
+          storyEl.textContent = p.historia || '';
+          detailsEl.innerHTML = '';
+          (p.detalhes || DETALHES_KIT).forEach(function (d) {
+            var li = document.createElement('li');
+            li.textContent = d;
+            detailsEl.appendChild(li);
+          });
+          buyBtn.textContent = disponivel ? 'Comprar agora pelo Mercado Pago' : 'Tenho interesse';
+          buyBtn.href = disponivel ? (p.link || 'https://mpago.la/1XKa2eb') : 'https://ig.me/m/isaavarella_';
+          instaBtn.style.display = disponivel ? '' : 'none';
+          noteEl.textContent = disponivel
+            ? 'Pagamento por Pix ou cartão na página segura do Mercado Pago. Envio para todo o Brasil, com código de rastreio quando eu postar.'
+            : 'Esse quadro mostra o meu estilo. Para encomendar um parecido ou saber valores, me chama no Instagram.';
+          lightbox.classList.add('open');
+          document.body.style.overflow = 'hidden';
+          closeBtn.focus();
+        }
+        function close() {
+          lightbox.classList.remove('open');
+          img.removeAttribute('src');
+          document.body.style.overflow = '';
+        }
+        var thumbs = document.querySelectorAll('.produto button.thumb');
+        for (var i = 0; i < thumbs.length; i++) {
+          thumbs[i].addEventListener('click', function () {
+            var card = this.closest ? this.closest('.produto') : null;
+            var buy = !!(card && card.querySelector('.chip.disp'));
+            open(this.getAttribute('data-full'), this.getAttribute('data-title'), buy);
+          });
+        }
+        closeBtn.addEventListener('click', close);
+        lightbox.addEventListener('click', function (e) { if (e.target === lightbox) close(); });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && lightbox.classList.contains('open')) close();
+        });
+      })();
+    </script>
+    <script>
+      (function () {
+        var WHATS = '5541987743268';
+        var EMAIL = 'isaamakeup.lov@hotmail.com';
+        function valor(id) {
+          var el = document.getElementById(id);
+          return el ? el.value.trim() : '';
+        }
+        function montarMensagem() {
+          var linhas = [
+            'Olá, Isa! Fiz um pedido pelo seu site:',
+            '',
+            'Nome: ' + valor('p-nome'),
+            'Meu WhatsApp: ' + valor('p-contato'),
+            'O que eu quero: ' + valor('p-tipo')
+          ];
+          var tamanho = valor('p-tamanho');
+          if (tamanho) linhas.push('Tamanho: ' + tamanho);
+          linhas.push('Minha ideia: ' + valor('p-ideia'));
+          var cores = valor('p-cores');
+          if (cores) linhas.push('Cores: ' + cores);
+          var prazo = valor('p-prazo');
+          if (prazo) linhas.push('Prazo: ' + prazo);
+          var recado = valor('p-recado');
+          if (recado) linhas.push('Recado do cartão: ' + recado);
+          linhas.push('');
+          linhas.push('(Vou anexar minha foto de referência aqui na conversa.)');
+          return linhas.join('\n');
+        }
+        function valido() {
+          var form = document.getElementById('form-pedido');
+          if (form && form.reportValidity) return form.reportValidity();
+          return true;
+        }
+        var btnWhats = document.getElementById('btn-whats');
+        if (btnWhats) btnWhats.addEventListener('click', function () {
+          if (!valido()) return;
+          window.open('https://wa.me/' + WHATS + '?text=' + encodeURIComponent(montarMensagem()), '_blank');
+        });
+        var btnEmail = document.getElementById('btn-email');
+        if (btnEmail) btnEmail.addEventListener('click', function () {
+          if (!valido()) return;
+          var assunto = 'Pedido pelo site — Art by Isa';
+          window.location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(assunto) + '&body=' + encodeURIComponent(montarMensagem());
+        });
+      })();
+    </script>
+  </body>
+</html>
