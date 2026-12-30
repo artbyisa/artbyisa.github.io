@@ -329,6 +329,21 @@
         html { scroll-behavior: auto; }
         .hero-slide { transition: none; }
       }
+      /* Formulário de pedido personalizado */
+      .pedido-form {
+        background: var(--panel, #f6f1fa); border-radius: 18px; padding: 28px;
+        display: grid; gap: 16px; max-width: 720px; margin: 0 auto;
+      }
+      .pedido-form .linha { display: grid; gap: 16px; }
+      @media (min-width: 700px) { .pedido-form .linha.dupla { grid-template-columns: 1fr 1fr; } }
+      .pedido-form label { display: grid; gap: 6px; font-size: 0.95rem; color: var(--ink); }
+      .pedido-form input, .pedido-form select, .pedido-form textarea {
+        font: inherit; padding: 12px 14px; border-radius: 10px;
+        border: 1px solid var(--lilac); background: #fff; color: var(--ink); width: 100%;
+      }
+      .pedido-form textarea { resize: vertical; }
+      .pedido-acoes { display: flex; flex-wrap: wrap; gap: 12px; }
+      .pedido-nota { font-size: 0.9rem; color: var(--ink-soft); margin: 0; }
     </style>
   </head>
   <body>
@@ -707,7 +722,7 @@
             <div class="split-panel">
               <h2>Encomendas</h2>
               <p>Quer um quadro com um tema especial, ou dar de presente para alguém? Eu pinto sob encomenda, do esboço até o fim, e vou te mostrando como está ficando.</p>
-              <a class="btn" href="https://ig.me/m/isaavarella_" target="_blank" rel="noopener">Pedir minha encomenda</a>
+              <a class="btn" href="#pedido">Preencher meu pedido aqui</a>
             </div>
           </div>
         </div>
@@ -727,8 +742,8 @@
             </div>
             <div class="step">
               <span class="num">2</span>
-              <h3>Me chama no Instagram</h3>
-              <p>Manda mensagem no direct contando a ideia. A gente acerta cores, tamanho e prazo.</p>
+              <h3>Preenche o pedido aqui no site</h3>
+              <p>Conta sua ideia no formulário aqui embaixo. A gente acerta cores, tamanho e prazo.</p>
             </div>
             <div class="step">
               <span class="num">3</span>
@@ -748,10 +763,71 @@
             <img src="img-20.webp" alt="Pintura de casinha na neve com janelas acesas, boa ideia para presente" loading="lazy" />
             <div class="split-panel sage">
               <h3>Um presente diferente</h3>
-              <p>Quadro pintado à mão é um presente que não se repete: a pessoa recebe uma peça única, feita pensando nela. Me conta a ocasião no Instagram que eu te ajudo a escolher o tema.</p>
-              <a class="btn" href="https://ig.me/m/isaavarella_" target="_blank" rel="noopener">Encomendar um presente</a>
+              <p>Quadro pintado à mão é um presente que não se repete: a pessoa recebe uma peça única, feita pensando nela. Preenche o pedido aqui no site que eu te ajudo a escolher o tema.</p>
+              <a class="btn" href="#pedido">Encomendar um presente</a>
             </div>
           </div>
+        </div>
+      </section>
+
+      <!-- PEDIDO PERSONALIZADO -->
+      <section class="section" id="pedido">
+        <div class="wrap">
+          <div class="sec-head">
+            <div>
+              <h2 class="sec-title">Monte seu pedido</h2>
+              <p>Preenche aqui do seu jeitinho: o que você quer, o tema, as cores e o prazo. No final, é só tocar num dos botões — seu pedido chega pra mim no WhatsApp ou no e-mail, já com tudo preenchido. Se tiver uma foto de referência, anexa ela na conversa que abrir. Prefere pelo Instagram? Sem problema, me chama no direct <a href="https://ig.me/m/isaavarella_" target="_blank" rel="noopener">@isaavarella_</a>.</p>
+            </div>
+          </div>
+
+          <form class="pedido-form" id="form-pedido">
+            <div class="linha dupla">
+              <label>Seu nome *
+                <input type="text" id="p-nome" required placeholder="Como posso te chamar?" />
+              </label>
+              <label>Seu WhatsApp *
+                <input type="tel" id="p-contato" required placeholder="(00) 00000-0000" />
+              </label>
+            </div>
+            <div class="linha dupla">
+              <label>O que você quer? *
+                <select id="p-tipo" required>
+                  <option value="Quadro personalizado">Quadro personalizado</option>
+                  <option value="Kit presente completo (quadro + cavalete + marcador + certificado)">Kit presente completo (quadro + cavalete + marcador + certificado)</option>
+                  <option value="Produto gamer">Produto gamer</option>
+                  <option value="Outro produto feito por mim">Outro produto feito por mim</option>
+                </select>
+              </label>
+              <label>Tamanho do quadro
+                <select id="p-tamanho">
+                  <option value="">Ainda não sei</option>
+                  <option value="16 × 22 cm">16 × 22 cm</option>
+                  <option value="20 × 30 cm">20 × 30 cm</option>
+                  <option value="Outro tamanho">Outro tamanho</option>
+                  <option value="Não é quadro">Não é quadro</option>
+                </select>
+              </label>
+            </div>
+            <label>Me conta sua ideia *
+              <textarea id="p-ideia" rows="4" required placeholder="O tema, o que você imaginou, pra quem é... pode escrever do seu jeito"></textarea>
+            </label>
+            <div class="linha dupla">
+              <label>Cores que você gosta
+                <input type="text" id="p-cores" placeholder="Ex.: rosa, lilás, tons pastel" />
+              </label>
+              <label>Precisa pra quando?
+                <input type="text" id="p-prazo" placeholder="Ex.: aniversário dia 20, sem pressa..." />
+              </label>
+            </div>
+            <label>Recado do cartão (se for presente, eu escrevo à mão pra você)
+              <textarea id="p-recado" rows="2" placeholder="A frase que vai no cartãozinho do presente"></textarea>
+            </label>
+            <div class="pedido-acoes">
+              <button class="btn" type="button" id="btn-whats">Enviar pelo WhatsApp</button>
+              <button class="btn btn-ghost" type="button" id="btn-email">Enviar por e-mail</button>
+            </div>
+            <p class="pedido-nota">Enviando, eu te respondo pra gente acertar os detalhes e o valor antes de eu começar. Nada é cobrado nessa etapa.</p>
+          </form>
         </div>
       </section>
 
@@ -1149,6 +1225,53 @@
         lightbox.addEventListener('click', function (e) { if (e.target === lightbox) close(); });
         document.addEventListener('keydown', function (e) {
           if (e.key === 'Escape' && lightbox.classList.contains('open')) close();
+        });
+      })();
+    </script>
+    <script>
+      (function () {
+        var WHATS = '5541987743268';
+        var EMAIL = 'isaamakeup.lov@hotmail.com';
+        function valor(id) {
+          var el = document.getElementById(id);
+          return el ? el.value.trim() : '';
+        }
+        function montarMensagem() {
+          var linhas = [
+            'Olá, Isa! Fiz um pedido pelo seu site:',
+            '',
+            'Nome: ' + valor('p-nome'),
+            'Meu WhatsApp: ' + valor('p-contato'),
+            'O que eu quero: ' + valor('p-tipo')
+          ];
+          var tamanho = valor('p-tamanho');
+          if (tamanho) linhas.push('Tamanho: ' + tamanho);
+          linhas.push('Minha ideia: ' + valor('p-ideia'));
+          var cores = valor('p-cores');
+          if (cores) linhas.push('Cores: ' + cores);
+          var prazo = valor('p-prazo');
+          if (prazo) linhas.push('Prazo: ' + prazo);
+          var recado = valor('p-recado');
+          if (recado) linhas.push('Recado do cartão: ' + recado);
+          linhas.push('');
+          linhas.push('(Vou anexar minha foto de referência aqui na conversa.)');
+          return linhas.join('\n');
+        }
+        function valido() {
+          var form = document.getElementById('form-pedido');
+          if (form && form.reportValidity) return form.reportValidity();
+          return true;
+        }
+        var btnWhats = document.getElementById('btn-whats');
+        if (btnWhats) btnWhats.addEventListener('click', function () {
+          if (!valido()) return;
+          window.open('https://wa.me/' + WHATS + '?text=' + encodeURIComponent(montarMensagem()), '_blank');
+        });
+        var btnEmail = document.getElementById('btn-email');
+        if (btnEmail) btnEmail.addEventListener('click', function () {
+          if (!valido()) return;
+          var assunto = 'Pedido pelo site — Art by Isa';
+          window.location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(assunto) + '&body=' + encodeURIComponent(montarMensagem());
         });
       })();
     </script>
